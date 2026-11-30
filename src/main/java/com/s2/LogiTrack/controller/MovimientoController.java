@@ -48,7 +48,7 @@ public class MovimientoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(movimientoService.guardar(dto, usuarioId));
     }
 
-    // http://localhost:8080/api/movimientos
+
     @GetMapping
     @Operation(summary = "Listar movimientos", description = "Obtiene todos los movimientos registrados en el sistema."
     )
@@ -61,7 +61,8 @@ public class MovimientoController {
         return ResponseEntity.ok(movimientoService.listar());
     }
 
-    // http://localhost:8080/api/movimientos/1
+
+
     @GetMapping("/{id}")
     @Operation(summary = "Buscar movimiento por ID", description = "Obtiene la información de un movimiento específico mediante su identificador."
     )
