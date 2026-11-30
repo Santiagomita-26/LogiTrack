@@ -13,11 +13,12 @@ public interface AuditoriaService {
     List<AuditoriaDtoResponse> listar();
     AuditoriaDtoResponse buscarId(Long id);
     List<AuditoriaDtoResponse> buscarUsuarioId(Long id);
-    List<AuditoriaDtoResponse> buscarOperacion(Auditoria.TipoOperacion operacion);
     List<AuditoriaDtoResponse> buscarEntidad(String entidad);
     List<AuditoriaDtoResponse> buscarFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin);
     List<AuditoriaDtoResponse> buscarUsuarioOperacion(Long usuarioId, Auditoria.TipoOperacion operacion);
     List<AuditoriaDtoResponse> buscarUsuarioFecha(Long usuarioId, LocalDateTime fechaInicio, LocalDateTime fechaFin);
+
+    List<AuditoriaDtoResponse> buscarOperacion(Auditoria.TipoOperacion operacion);
 
     void registrar(Auditoria.TipoOperacion operacion, String entidad, JsonNode valoresAnteriores, JsonNode valoresNuevos
     );

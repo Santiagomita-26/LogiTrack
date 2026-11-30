@@ -134,31 +134,6 @@ public class MovimientoController {
         return ResponseEntity.ok(movimientoService.buscarFecha(inicio, fin));
     }
 
-    // http://localhost:8080/api/movimientos/bodega/origen/1
-    @GetMapping("/bodega/origen/{id}")
-    @Operation(summary = "Buscar movimientos por bodega de origen", description = "Obtiene los movimientos en los que la bodega indicada aparece como bodega de origen."
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Movimientos de la bodega de origen obtenidos correctamente"),
-            @ApiResponse(responseCode = "401", description = "No estás autenticado para acceder a este recurso"),
-            @ApiResponse(responseCode = "403", description = "No tienes permisos para consultar los movimientos")
-    })
-    public ResponseEntity<List<MovimientoDtoResponse>> buscarBodegaOrigen(@PathVariable Long id) {
-        return ResponseEntity.ok(movimientoService.buscarBodegaOrigenId(id));
-    }
-
-    // http://localhost:8080/api/movimientos/bodega/destino/1
-    @GetMapping("/bodega/destino/{id}")
-    @Operation(summary = "Buscar movimientos por bodega de destino", description = "Obtiene los movimientos en los que la bodega indicada aparece como bodega de destino."
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Movimientos de la bodega de destino obtenidos correctamente"),
-            @ApiResponse(responseCode = "401", description = "No estás autenticado para acceder a este recurso"),
-            @ApiResponse(responseCode = "403", description = "No tienes permisos para consultar los movimientos")
-    })
-    public ResponseEntity<List<MovimientoDtoResponse>> buscarBodegaDestino(@PathVariable Long id) {
-        return ResponseEntity.ok(movimientoService.buscarBodegaDestinoId(id));
-    }
 
     // http://localhost:8080/api/movimientos/usuario/1/fecha?inicio=2026-11-01T00:00:00&fin=2026-11-30T23:59:59
     @GetMapping("/usuario/{id}/fecha")
@@ -176,4 +151,35 @@ public class MovimientoController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fin) {
         return ResponseEntity.ok(movimientoService.buscarUsuarioFecha(id, inicio, fin));
     }
+
+
+    // http://localhost:8080/api/movimientos/bodega/origen/1
+
+    @GetMapping("/bodega/origen/{id}")
+    @Operation(summary = "Buscar movimientos por bodega de origen", description = "Obtiene los movimientos en los que la bodega indicada aparece como bodega de origen."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Movimientos de la bodega de origen obtenidos correctamente"),
+            @ApiResponse(responseCode = "401", description = "No estás autenticado para acceder a este recurso"),
+            @ApiResponse(responseCode = "403", description = "No tienes permisos para consultar los movimientos")
+    })
+    public ResponseEntity<List<MovimientoDtoResponse>> buscarBodegaOrigen(@PathVariable Long id) {
+        return ResponseEntity.ok(movimientoService.buscarBodegaOrigenId(id));
+    }
+
+    // http://localhost:8080/api/movimientos/bodega/destino/1
+
+    @GetMapping("/bodega/destino/{id}")
+    @Operation(summary = "Buscar movimientos por bodega de destino", description = "Obtiene los movimientos en los que la bodega indicada aparece como bodega de destino."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Movimientos de la bodega de destino obtenidos correctamente"),
+            @ApiResponse(responseCode = "401", description = "No estás autenticado para acceder a este recurso"),
+            @ApiResponse(responseCode = "403", description = "No tienes permisos para consultar los movimientos")
+    })
+    public ResponseEntity<List<MovimientoDtoResponse>> buscarBodegaDestino(@PathVariable Long id) {
+        return ResponseEntity.ok(movimientoService.buscarBodegaDestinoId(id));
+    }
+
+
 }

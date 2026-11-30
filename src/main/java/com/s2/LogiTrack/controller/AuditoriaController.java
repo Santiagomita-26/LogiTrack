@@ -65,19 +65,6 @@ public class AuditoriaController {
         return ResponseEntity.ok(auditoriaService.buscarUsuarioId(id));
     }
 
-    // http://localhost:8080/api/auditorias/operacion/INSERT
-    @GetMapping("/operacion/{operacion}")
-    @Operation(summary = "Buscar auditorías por operación", description = "Filtra los registros según el tipo de operación realizada: INSERT, UPDATE o DELETE."
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Auditorías filtradas por operación correctamente"),
-            @ApiResponse(responseCode = "400", description = "El tipo de operación indicado no es válido"),
-            @ApiResponse(responseCode = "401", description = "No estás autenticado para acceder a este recurso"),
-            @ApiResponse(responseCode = "403", description = "No tienes permisos de administrador para consultar las auditorías")
-    })
-    public ResponseEntity<List<AuditoriaDtoResponse>> buscarOperacion(@PathVariable Auditoria.TipoOperacion operacion) {
-        return ResponseEntity.ok(auditoriaService.buscarOperacion(operacion));
-    }
 
     // http://localhost:8080/api/auditorias/entidad/Producto
     @GetMapping("/entidad/{entidad}")
@@ -142,4 +129,21 @@ public class AuditoriaController {
         return ResponseEntity.ok(
                 auditoriaService.buscarUsuarioFecha(id, fechaInicio, fechaFin));
     }
+
+
+    // http://localhost:8080/api/auditorias/operacion/INSERT
+
+    @GetMapping("/operacion/{operacion}")
+    @Operation(summary = "Buscar auditorías por operación", description = "Filtra los registros según el tipo de operación realizada: INSERT, UPDATE o DELETE."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Auditorías filtradas por operación correctamente"),
+            @ApiResponse(responseCode = "400", description = "El tipo de operación indicado no es válido"),
+            @ApiResponse(responseCode = "401", description = "No estás autenticado para acceder a este recurso"),
+            @ApiResponse(responseCode = "403", description = "No tienes permisos de administrador para consultar las auditorías")
+    })
+    public ResponseEntity<List<AuditoriaDtoResponse>> buscarOperacion(@PathVariable Auditoria.TipoOperacion operacion) {
+        return ResponseEntity.ok(auditoriaService.buscarOperacion(operacion));
+    }
+
 }

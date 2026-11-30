@@ -42,10 +42,6 @@ public class AuditoriaServiceImpl implements AuditoriaService {
     public List<AuditoriaDtoResponse> buscarUsuarioId(Long id) {return auditoriaRepository.findByUsuarioId(id).stream().map(auditoriaMapper::entityToDto).toList();
     }
 
-    @Override
-    public List<AuditoriaDtoResponse> buscarOperacion(Auditoria.TipoOperacion operacion) {
-        return auditoriaRepository.findByOperacion(operacion).stream().map(auditoriaMapper::entityToDto).toList();
-    }
 
     @Override
     public List<AuditoriaDtoResponse> buscarEntidad(String entidad) {
@@ -67,6 +63,11 @@ public class AuditoriaServiceImpl implements AuditoriaService {
     public List<AuditoriaDtoResponse> buscarUsuarioFecha(Long usuarioId, LocalDateTime fechaInicio, LocalDateTime fechaFin
     ) {
         return auditoriaRepository.findByUsuarioIdAndFechaBetween(usuarioId, fechaInicio, fechaFin).stream().map(auditoriaMapper::entityToDto).toList();
+    }
+
+    @Override
+    public List<AuditoriaDtoResponse> buscarOperacion(Auditoria.TipoOperacion operacion) {
+        return auditoriaRepository.findByOperacion(operacion).stream().map(auditoriaMapper::entityToDto).toList();
     }
 
     @Override

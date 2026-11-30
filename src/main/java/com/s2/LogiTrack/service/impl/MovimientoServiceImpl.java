@@ -207,6 +207,13 @@ public class MovimientoServiceImpl implements MovimientoService {
     }
 
     @Override
+    public List<MovimientoDtoResponse> buscarUsuarioFecha(Long usuarioId, LocalDateTime fechaInicio, LocalDateTime fechaFin) {
+        return movimientoRepository.findByUsuarioIdAndFechaBetween(usuarioId, fechaInicio, fechaFin).stream().map(movimientoMapper::entityToDto).toList();
+    }
+
+
+
+    @Override
     public List<MovimientoDtoResponse> buscarBodegaOrigenId(Long id) {
         return movimientoRepository.findByBodegaOrigenId(id).stream().map(movimientoMapper::entityToDto).toList();
     }
@@ -216,8 +223,5 @@ public class MovimientoServiceImpl implements MovimientoService {
         return movimientoRepository.findByBodegaDestinoId(id).stream().map(movimientoMapper::entityToDto).toList();
     }
 
-    @Override
-    public List<MovimientoDtoResponse> buscarUsuarioFecha(Long usuarioId, LocalDateTime fechaInicio, LocalDateTime fechaFin) {
-        return movimientoRepository.findByUsuarioIdAndFechaBetween(usuarioId, fechaInicio, fechaFin).stream().map(movimientoMapper::entityToDto).toList();
-    }
+
 }

@@ -15,8 +15,10 @@ public interface MovimientoService {
     List<MovimientoDtoResponse> buscarUsuarioId(Long id);
     List<MovimientoDtoResponse> buscarProductoId(Long id);
     List<MovimientoDtoResponse> buscarFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin);
+    List<MovimientoDtoResponse> buscarUsuarioFecha(Long usuarioId, LocalDateTime fechaInicio, LocalDateTime fechaFin);
+
+
     List<MovimientoDtoResponse> buscarBodegaOrigenId(Long id);
     List<MovimientoDtoResponse> buscarBodegaDestinoId(Long id);
-    List<MovimientoDtoResponse> buscarUsuarioFecha(Long usuarioId, LocalDateTime fechaInicio, LocalDateTime fechaFin);
 
 }
